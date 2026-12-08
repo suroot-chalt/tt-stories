@@ -1,0 +1,15 @@
+services:
+  tt-stories:
+    build: .
+    container_name: tt-stories-watcher
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - HEADLESS=true
+    volumes:
+      - ./cookies.json:/app/cookies.json
+      - ./downloads:/app/downloads
+      - ./data:/app/data
+    # Chromium needs slightly larger /dev/shm than Docker's 64MB default
+    shm_size: "512m"
