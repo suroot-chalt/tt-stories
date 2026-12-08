@@ -79,7 +79,14 @@ async def _handle_telegram_document(
 ) -> None:
     file_id = document.get("file_id")
     file_name = document.get("file_name") or "cookies.json"
+    file_size = int(document.get("file_size") or 0)
     if not file_id:
+        return
+
+    # Ignore non-cookie documents (e.g. PDFs, videos, archives sent in a group)
+    if not file_name.lower().endswith((".json", ".txt")):
+        return
+    if file_size > 512 * 1024:
         return
 
     try:
